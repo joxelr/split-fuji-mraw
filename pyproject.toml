@@ -1,0 +1,48 @@
+[project]
+name = "split-fuji-mraw"
+version = "0.1.0"
+description = "Split a Fujifilm Multiple-RAW file into one RAF file per image"
+readme = "README.md"
+authors = [{ name = "Joxel Rivera", email = "71330115+joxelr@users.noreply.github.com" }]
+keywords = ["fujifilm", "raf", "raw", "hdr", "multiple-exposure", "photography"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+]
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://joxelr.github.io/split-fuji-mraw/"
+Repository = "https://github.com/joxelr/split-fuji-mraw"
+
+[project.scripts]
+split-fuji-mraw = "split_fuji_mraw.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "split_fuji_mraw"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+]
+
+[tool.pyright]
+include = ["src", "web/web_split.py"]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+reportUnnecessaryIsInstance = false  # the type checks at run time are for callers that do not use a type checker
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"

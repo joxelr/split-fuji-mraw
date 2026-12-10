@@ -1,0 +1,24 @@
+# Run the tests and the type check on each change. Windows is included for the wildcards, which the tool
+# expands itself where the shell does not.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --locked python -m unittest discover -s tests
+      - run: uv run --locked pyright
